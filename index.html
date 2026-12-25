@@ -1,0 +1,127 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>山湖晨景 · 一图一站</title>
+  <meta name="description" content="一个只有一张图片的极简网页，部署于 Cloudflare Pages。" />
+  <!-- 内联 SVG 图标，避免额外请求 404 -->
+  <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'%3E%3Crect width='100' height='100' rx='22' fill='%23111827'/%3E%3Ccircle cx='50' cy='42' r='16' fill='%23f6c177'/%3E%3Cpath d='M12 78l22-26 14 16 12-14 28 24z' fill='%236ba7d1'/%3E%3C/svg%3E" />
+  <style>
+    :root {
+      --bg-1: #0b1020;
+      --bg-2: #151d33;
+      --text: #f2f5fa;
+      --muted: #9aa6bd;
+      --line: rgba(255, 255, 255, 0.12);
+    }
+
+    * { box-sizing: border-box; }
+
+    html, body {
+      margin: 0;
+      padding: 0;
+      min-height: 100%;
+    }
+
+    body {
+      min-height: 100vh;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      gap: 28px;
+      padding: 48px 20px;
+      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", "PingFang SC",
+                   "Hiragino Sans GB", "Microsoft YaHei", sans-serif;
+      color: var(--text);
+      background: radial-gradient(1200px 600px at 50% -10%, #22305a 0%, transparent 60%),
+                  linear-gradient(160deg, var(--bg-1), var(--bg-2));
+      -webkit-font-smoothing: antialiased;
+    }
+
+    .stage {
+      width: 100%;
+      max-width: 1080px;
+      margin: 0 auto;
+      text-align: center;
+    }
+
+    .frame {
+      position: relative;
+      border-radius: 20px;
+      overflow: hidden;
+      border: 1px solid var(--line);
+      box-shadow: 0 30px 80px -20px rgba(0, 0, 0, 0.75),
+                  0 0 0 1px rgba(255, 255, 255, 0.04) inset;
+      background: #0e1424;
+      animation: fade-up 0.9s cubic-bezier(0.22, 1, 0.36, 1) both;
+    }
+
+    .frame img {
+      display: block;
+      width: 100%;
+      height: auto;
+      max-height: 70vh;
+      object-fit: cover;
+    }
+
+    .caption {
+      margin-top: 26px;
+      animation: fade-up 0.9s cubic-bezier(0.22, 1, 0.36, 1) 0.15s both;
+    }
+
+    h1 {
+      margin: 0;
+      font-size: clamp(22px, 4.2vw, 34px);
+      font-weight: 600;
+      letter-spacing: 0.06em;
+    }
+
+    p {
+      margin: 10px 0 0;
+      font-size: clamp(13px, 2.4vw, 15px);
+      color: var(--muted);
+      letter-spacing: 0.04em;
+    }
+
+    footer {
+      margin-top: 4px;
+      font-size: 12px;
+      color: rgba(154, 166, 189, 0.65);
+      letter-spacing: 0.08em;
+      animation: fade-up 0.9s cubic-bezier(0.22, 1, 0.36, 1) 0.3s both;
+    }
+
+    @keyframes fade-up {
+      from { opacity: 0; transform: translateY(18px); }
+      to   { opacity: 1; transform: translateY(0); }
+    }
+
+    @media (prefers-reduced-motion: reduce) {
+      .frame, .caption, footer { animation: none; }
+    }
+
+    @media (max-width: 480px) {
+      body { gap: 20px; padding: 32px 14px; }
+      .frame { border-radius: 14px; }
+    }
+  </style>
+</head>
+<body>
+  <main class="stage">
+    <div class="frame">
+      <img src="images/hero.jpg" alt="清晨的山湖风景，湖面倒映着晨雾与远处雪山" loading="eager" decoding="async" />
+    </div>
+    <div class="caption">
+      <h1>山湖晨景</h1>
+      <p>一个只有一张图片的网站 · Powered by GitHub + Cloudflare Pages</p>
+    </div>
+  </main>
+  <footer>© <span id="year">2026</span> 一图一站</footer>
+
+  <script>
+    document.getElementById('year').textContent = new Date().getFullYear();
+  </script>
+</body>
+</html>
